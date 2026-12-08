@@ -37,5 +37,18 @@ function(add_test name source_dir)
     gtest_discover_tests(${name})
 endfunction()
 
-add_executable(oop_lab3 main.cpp book.cpp)
+add_library(book_lib STATIC src/book.cpp src/book_set.cpp)
+target_include_directories(book_lib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+oop_flags(book_lib)
+
+add_executable(oop_lab3 src/main.cpp)
+target_link_libraries(oop_lab3 PRIVATE book_lib)
+oop_flags(oop_lab3)
+
+if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/tests/tests.cpp)
+    add_executable(oop_lab3_tests tests/tests.cpp)
+    target_link_libraries(oop_lab3_tests PRIVATE book_lib GTest::gtest_main)
+    oop_flags(oop_lab3_tests)
+    gtest_discover_tests(oop_lab3_tests)
+endif()
 

@@ -38,9 +38,9 @@ public:
     BookSet& operator+=(const Book& book);
     BookSet& operator-=(const Book& book);
 
-    BookSet operator|(const BookSet& other) const;   // объединение
-    BookSet operator&(const BookSet& other) const;   // пересечение
-    BookSet operator-(const BookSet& other) const;   // разность
+    BookSet operator|(const BookSet& other) const;
+    BookSet operator&(const BookSet& other) const;
+    BookSet operator-(const BookSet& other) const;
 
     bool operator==(const BookSet& other) const;
     bool operator!=(const BookSet& other) const;
