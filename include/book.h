@@ -1,6 +1,7 @@
 #pragma once
 #include <compare>
-#include <cstdint>
+#include <iostream>
+#include <cstring>
 #include <stdexcept>
 
 inline constexpr int32_t current_year = 2026;
@@ -21,6 +22,13 @@ class Book {
         std::swap(year, other.year);
     }
 
+    static int cmp_title(const char* a, const char* b) {
+        if (!a && !b) return 0;
+        if (!a) return -1;
+        if (!b) return 1;
+        return std::strcmp(a, b);
+    }
+
 public:
 
     Book();
@@ -33,7 +41,7 @@ public:
     Book(Book&& other) noexcept;
     Book& operator=(Book other) noexcept;
 
-    friend std::ostream& operator<<(std::ostream& os, const Book&);
-    std::weak_ordering operator<=>(const Book& other) const;
+    friend std::ostream& operator<<(std::ostream& os, const Book& b);
+    std::strong_ordering operator<=>(const Book& other) const;
     bool operator==(const Book& other) const;
 };
