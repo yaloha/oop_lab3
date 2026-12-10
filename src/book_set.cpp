@@ -24,10 +24,6 @@ BookSet::~BookSet() {
 
 BookSet::BookSet(Book *data, size_t size_, size_t capacity) : data(data), size_(size_), capacity(capacity) {}
 
-BookSet::BookSet(Book *data, size_t size_) : BookSet(data, size_, 2 * size_) {}
-
-BookSet::BookSet(size_t size_) : BookSet(nullptr, size_, 2 * size_) {}
-
 BookSet::BookSet(const BookSet &other) : BookSet(nullptr, other.size_, other.capacity) {
     if (capacity){
         data = new Book[capacity];

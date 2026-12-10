@@ -9,7 +9,6 @@ BookSet make(std::initializer_list<Book> books) {
     BookSet s;
     for (const auto& b : books) s.add(b);
     return s;
-
 }
 
 TEST(BookSetTest, EmptySetZeroSize) {

@@ -18,13 +18,11 @@ private:
     }
 
     size_t low_bound(const Book &book) const;
+    BookSet(Book *data, size_t size_, size_t capacity);
 
 public:
     BookSet();
     ~BookSet();
-    BookSet(Book *data, size_t size_, size_t capacity);
-    BookSet(Book *data, size_t size_);
-    explicit BookSet(size_t size_);
 
     BookSet(const BookSet &other);
     BookSet(BookSet &&other) noexcept;
